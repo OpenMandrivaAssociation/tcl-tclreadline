@@ -12,7 +12,8 @@ Summary:	GNU readline for interactive Tcl shells
 URL:		https://github.com/flightaware/tclreadline
 License:	BSD-3-Clause
 Group:		System/Libraries
-BuildRequires:	autoconf automake slibtool
+BuildRequires:	autoconf automake slibtool libtool-autoconf-macros
+BuildRequires:	make
 BuildRequires:	tcl-devel tk-devel
 BuildRequires:	readline-devel
 Requires:	%{libname} = %{EVRD}
