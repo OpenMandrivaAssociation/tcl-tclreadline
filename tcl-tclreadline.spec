@@ -29,16 +29,20 @@ This package contains the Tcl binding for %{realname}.
 
 %prep
 %autosetup -p1 -n %{realname}-%{version}
+# %configure disables static libraries. These -static links then have
+# no libtclreadline.a and slibtool-shared produces no binary.
+sed -i '/_LDFLAGS = -static/d' Makefile.am
 NOCONFIGURE=1 sh autogen.sh # regenerate a broken configure script..
 
 %conf
 %configure --with-tcl=%{_libdir} --enable-tclshrl --enable-wishrl
 
 %build
-%make_build
+# %configure's slibtoolize installs a stub ltmain.sh.
+%make_build LIBTOOL=slibtool-shared
 
 %install
-%make_install
+%make_install LIBTOOL=slibtool-shared
 # `package require tclreadline` needs help to find its library
 ln -sf ../../libtclreadline-%{version}.so %{buildroot}%{tcl_sitearch}/tclreadline%{version}/libtclreadline.so
 
