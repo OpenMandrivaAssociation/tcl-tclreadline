@@ -5,7 +5,7 @@
 
 Name:		tcl-tclreadline
 Version:	2.4.1
-Release:	1
+Release:	2
 Source0:	https://github.com/flightaware/tclreadline/archive/refs/tags/v%{version}.tar.gz
 Patch0:	tclreadline-2.4.1.patch
 Summary:	GNU readline for interactive Tcl shells
