@@ -29,7 +29,7 @@ This package contains the Tcl binding for %{realname}.
 
 %prep
 %autosetup -p1 -n %{realname}-%{version}
-# %configure disables static libraries. These -static links then have
+# configure disables static libraries. These link flags then have
 # no libtclreadline.a and slibtool-shared produces no binary.
 sed -i '/_LDFLAGS = -static/d' Makefile.am
 NOCONFIGURE=1 sh autogen.sh # regenerate a broken configure script..
@@ -38,7 +38,7 @@ NOCONFIGURE=1 sh autogen.sh # regenerate a broken configure script..
 %configure --with-tcl=%{_libdir} --enable-tclshrl --enable-wishrl
 
 %build
-# %configure's slibtoolize installs a stub ltmain.sh.
+# configure's slibtoolize installs a stub ltmain.sh.
 %make_build LIBTOOL=slibtool-shared
 
 %install
